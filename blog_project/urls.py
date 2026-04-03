@@ -16,12 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from blog.views import homepage, addpage, viewpage, categorypage
+from blog.views import homepage, addpage, viewpage, categorypage, deletepage,editpage
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", homepage ),
     path("add", addpage),
     path("view/<int:post_id>", viewpage),
-    path("category/<str:category_name", categorypage)
+    path("category/<str:category_name>", categorypage),
+    path("delete/<int:post_id>", deletepage),
+    path("edit/<int:post_id>", editpage)
 ]

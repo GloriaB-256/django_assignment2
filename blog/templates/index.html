@@ -1,129 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Simple Blog</title>
+    <meta charset="UTF-8">
+    <title>Simple Blog</title>
 
-<!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-<style>
-body{
-    background:#f4f6f9;
-}
+    <style>
+        body {
+            background: #f4f6f9;
+        }
 
-/* Navbar */
-.navbar{
-    background:#6c757d !important;
-}
+        /* Navbar */
+        .navbar {
+            background: #6c757d !important;
+        }
 
-/* Tag styles */
-.tag{
-    padding:8px 15px;
-    border-radius:20px;
-    text-decoration:none;
-    color:#fff;
-    transition:0.3s;
-    font-size:14px;
-}
+        /* Tag styles */
+        .tag {
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+            font-size: 14px;
+        }
 
-.big-tag{
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    display: inline-block;   
-    width: auto;             
-}
+        .big-tag {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 20px;
+        }
 
-/* Different colors */
-.tag-tech{ background: grey; }
-.tag-life{ background: grey; }
-.tag-health{ background: grey; }
+        /* Different colors */
+        .tag-tech {
+            background: grey;
+        }
 
-/* Hover effect */
-.tag:hover{
-    opacity:0.8;
-    transform:scale(1.05);
-}
+        .tag-life {
+            background: grey;
+        }
 
-/* Card styling */
-.card{
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.1);
-}
-</style>
+        .tag-health {
+            background: grey;
+        }
+
+        /* Hover effect */
+        .tag:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        /* Card styling */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+         .card:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    </style>
 
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-dark">
-    <div class="container d-flex justify-content-between">
-        <span class="navbar-brand">Simple Blog</span>
-        <a href="/add" class="btn btn-light btn-sm">Add Article</a>
-    </div>
-</nav>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark ">
+        <div class="container d-flex justify-content-between">
+            <span class="navbar-brand"> <i class="bi bi-book-half"></i> Simple Blog</span>
+            <a href="/add" class="btn btn-light btn-sm">Add Article</a>
+        </div>
+    </nav>
 
-<!-- CONTENT -->
-<div class="container mt-4">
+    <!-- CONTENT -->
+    <div class="container mt-4">
 
-    <!-- Topics -->
-    <h4 class="mb-3">Topics</h4>
+        <!-- Topics -->
+        <h4 class="mb-3">Topics</h4>
 
-    <div class="d-flex gap-3 mb-4">
-        <a href="/category/Technology" class="tag tag-tech">Technology</a>
-        <a href="/category/Lifestyle" class="tag tag-life">Lifestyle</a>
-        <a href="/category/Health" class="tag tag-health">Health</a>
-    </div>
-
-    <!-- Cards -->
-    <div class="row g-4">
-
-        <!-- Technology Card -->
-        <div class="col-md-4">
-            <div class="card p-3">
-                <span class="badge bg-primary big-tag">Technology</span>
-                <h5>Latest Tech Trends</h5>
-                <p>
-                    Technology is evolving rapidly with innovations in AI, cloud computing, 
-                    and mobile applications shaping the future of how we live and work.
-                </p>
-                <small class="text-muted">Created_at: March 31, 2026</small>
-            </div>
+        <div class="d-flex gap-3 mb-4">
+            <a href="/category/Technology" class="tag tag-tech text-bg-danger ">Technology</a>
+            <a href="/category/Lifestyle" class="tag tag-life text-bg-success ">Lifestyle</a>
+            <a href="/category/Health" class="tag tag-health text-bg-warning ">Health</a>
         </div>
 
-        <!-- Lifestyle Card -->
-        <div class="col-md-4">
-            <div class="card p-3">
-                <span class="badge bg-success big-tag">Lifestyle</span>
-                <h5>Healthy Daily Habits</h5>
-                <p>
-                    Building simple daily habits like waking up early, exercising, and 
-                    managing time effectively can greatly improve your lifestyle.
-                </p>
-                <small class="text-muted">Created_at: March 30, 2026</small>
-            </div>
-        </div>
+        <!-- Cards -->
+        <div class="row g-4">
+            {% for each in posts%}
 
-        <!-- Health Card -->
-        <div class="col-md-4">
-            <div class="card p-3">
-                 <span class="badge bg-danger big-tag">Health</span>
-                <h5>Staying Fit and Active</h5>
-                <p>
-                    Maintaining good health involves regular exercise, balanced nutrition, 
-                    and enough rest to keep both the body and mind strong.
-                </p>
-                <small class="text-muted">Created_at: March 29, 2026</small>
+
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <span class="tag tag-tech text-bg-danger">{{ each.category }}</span>
+                    <h5>{{ each.title }}</h5>
+                    <p>
+                        {{ each.content }}
+                    </p>
+                    <small class="text-muted">Created_at: {{ each.created_at }}</small>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="/edit/{{ each.id}}"> <i class="bi bi-pencil text-success"></i> </a>
+                        <a href="/delete/{{ each.id}}"> <i class="bi-trash-fill text-danger"></i></a>
+
+                    </div>
+
+                </div>
             </div>
+            {% endfor %}
+
         </div>
 
     </div>
-
-</div>
 
 </body>
+
 </html>
