@@ -1,0 +1,1 @@
+#This is the second assignment in the django module. It is about creating a django app that manages blog posts categorized by Topic. It is also meant to assess our understanding and applicability of one to many relationships, django forms and dynamic URL routing.

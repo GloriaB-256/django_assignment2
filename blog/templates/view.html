@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Article</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f6f9;
+}
+
+/* Navbar */
+.navbar{
+    background:#6c757d !important;
+}
+
+/* Card styling */
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Center card */
+.view-card{
+    max-width:600px;
+    margin:50px auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark">
+    <div class="container d-flex justify-content-between">
+        <span class="navbar-brand">Simple Blog</span>
+        <a href="/add" class="btn btn-light btn-sm">Add Article</a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <h4 class="mt-4">Topic</h4>
+
+    <!-- SINGLE CARD -->
+    <div class="view-card">
+        <div class="card p-4">
+
+            <h5>Latest Tech Trends</h5>
+
+            <p>
+                Technology is evolving rapidly with innovations in artificial intelligence,
+                cloud computing, and mobile applications shaping the future of how we live
+                and work. Staying updated with these trends helps individuals and businesses
+                remain competitive in a fast-changing digital world.
+            </p>
+
+            <small class="text-muted">Created_at: March 31, 2026</small>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
